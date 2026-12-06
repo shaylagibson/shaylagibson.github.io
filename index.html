@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shayla Gibson — Corporate Flight Attendant</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy:       #0D1B2A;
+    --navy-mid:   #1B3A5C;
+    --champagne:  #C4A86C;
+    --champ-pale: #E8DFC8;
+    --ecru:       #F0EDE6;
+    --white:      #FFFFFF;
+    --muted:      rgba(240,237,230,0.5);
+    --muted-dim:  rgba(240,237,230,0.3);
+  }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--navy);
+    color: var(--ecru);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ─── HERO BANNER ─────────────────────────────── */
+  /* EDIT: background gradient colors below */
+  .hero {
+    background: linear-gradient(135deg, #0A1520 0%, #1B3A5C 100%);
+    border-bottom: 1px solid rgba(196,168,108,0.3);
+    padding: 3rem 2rem 2.5rem;
+  }
+
+  .hero-inner {
+    max-width: 780px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  /* EDIT: Replace initials with your photo — see instructions below */
+  .photo-wrap {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    border: 2px solid var(--champagne);
+    overflow: hidden;
+    flex-shrink: 0;
+    background: rgba(196,168,108,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* TO ADD YOUR PHOTO:
+     1. Put your photo file (e.g. shayla.jpg) in the same folder as this HTML file
+     2. Delete the <img src="shayla.jpg" alt="Shayla Gibson" style="width:100%;height:100%;object-fit:cover;"> line in the HTML below
+     3. Replace it with: <img src="shayla.jpg" alt="Shayla Gibson" style="width:100%;height:100%;object-fit:cover;">
+  */
+  .initials {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    font-weight: 300;
+    color: var(--champagne);
+    letter-spacing: 0.05em;
+  }
+
+  .hero-text { flex: 1; }
+
+  /* EDIT: Your name */
+  .hero-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: 3rem;
+    letter-spacing: 0.1em;
+    color: var(--ecru);
+    line-height: 1;
+    margin-bottom: 0.4rem;
+  }
+
+  /* EDIT: Your title/tagline */
+  .hero-title {
+    font-size: 0.72rem;
+    font-weight: 400;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--champagne);
+    margin-bottom: 0.75rem;
+  }
+
+  .hero-rule {
+    width: 36px;
+    height: 1px;
+    background: var(--champagne);
+    margin-bottom: 0.75rem;
+  }
+
+  /* EDIT: Your contact details */
+  .hero-contact {
+    font-size: 0.78rem;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+    line-height: 1.7;
+  }
+
+  .hero-contact a {
+    color: var(--champ-pale);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .hero-contact a:hover { color: var(--white); }
+
+  /* ─── MAIN CONTENT ─────────────────────────────── */
+  .page {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 0 2rem 4rem;
+  }
+
+  section { margin-top: 2.8rem; }
+
+  .section-label {
+    font-size: 0.66rem;
+    font-weight: 500;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--champagne);
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid rgba(196,168,108,0.2);
+  }
+
+  /* ─── ABOUT ─────────────────────────────────────── */
+  /* EDIT: Your personal summary paragraph */
+  .summary {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    font-weight: 300;
+    line-height: 1.9;
+    color: rgba(240,237,230,0.8);
+    font-style: italic;
+  }
+
+  /* ─── CERTIFICATIONS ─────────────────────────────── */
+  .certs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 0.75rem;
+  }
+
+  .cert-item {
+    background: rgba(196,168,108,0.07);
+    border: 1px solid rgba(196,168,108,0.18);
+    border-radius: 4px;
+    padding: 0.75rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  /* EDIT: Cert names and dates are in the HTML below */
+  .cert-name {
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--ecru);
+    letter-spacing: 0.02em;
+  }
+
+  .cert-date {
+    font-size: 0.7rem;
+    color: var(--champagne);
+    letter-spacing: 0.06em;
+  }
+
+  /* ─── SKILLS ─────────────────────────────────────── */
+  /* EDIT: Add or remove skill tags in the HTML below */
+  .skills-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .skill-tag {
+    font-size: 0.72rem;
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    color: rgba(240,237,230,0.72);
+    border: 1px solid rgba(196,168,108,0.25);
+    border-radius: 2px;
+    padding: 0.3rem 0.75rem;
+    background: rgba(196,168,108,0.05);
+  }
+
+  /* ─── AVAILABILITY ───────────────────────────────── */
+  .avail-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 0.75rem;
+  }
+
+  .avail-item {
+    text-align: center;
+    padding: 1.1rem 0.5rem;
+    border: 1px solid rgba(196,168,108,0.18);
+    border-radius: 4px;
+    background: rgba(196,168,108,0.04);
+  }
+
+  .avail-icon {
+    font-size: 1.3rem;
+    margin-bottom: 0.45rem;
+    color: var(--champagne);
+  }
+
+  .avail-text {
+    font-size: 0.74rem;
+    color: var(--muted);
+    letter-spacing: 0.03em;
+    line-height: 1.5;
+  }
+
+  /* ─── RESUME BUTTON ──────────────────────────────── */
+  /* EDIT: Update href="#" to the URL of your hosted resume file */
+  .resume-wrap { text-align: center; margin-top: 2.5rem; }
+
+  .resume-btn {
+    display: inline-block;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--champagne);
+    border: 1px solid var(--champagne);
+    padding: 0.9rem 2.8rem;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: all 0.25s;
+  }
+
+  .resume-btn:hover {
+    background: var(--champagne);
+    color: var(--navy);
+  }
+
+  /* ─── FOOTER ─────────────────────────────────────── */
+  footer {
+    text-align: center;
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(196,168,108,0.15);
+    font-size: 0.68rem;
+    color: var(--muted-dim);
+    letter-spacing: 0.08em;
+  }
+
+  /* ─── RESPONSIVE ─────────────────────────────────── */
+  @media (max-width: 580px) {
+    .hero-inner { flex-direction: column; text-align: center; }
+    .hero-rule { margin: 0 auto 0.75rem; }
+    .hero-name { font-size: 2.2rem; }
+    .photo-wrap { width: 80px; height: 80px; }
+    .page { padding: 0 1.25rem 3rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════
+     HERO BANNER
+     EDIT: name, title, contact details, photo
+═══════════════════════════════════════════ -->
+<div class="hero">
+  <div class="hero-inner">
+
+    <!-- PHOTO: Replace initials with your image per instructions in the CSS above -->
+    <div class="photo-wrap">
+      <span class="initials">SDG</span>
+    </div>
+
+    <div class="hero-text">
+      <!-- EDIT YOUR NAME HERE -->
+      <h1 class="hero-name">Shayla Gibson</h1>
+
+      <!-- EDIT YOUR TITLE HERE -->
+      <p class="hero-title">Corporate Flight Attendant &nbsp;·&nbsp; Luxury Hospitality Professional</p>
+
+      <div class="hero-rule"></div>
+
+      <!-- EDIT YOUR CONTACT DETAILS HERE -->
+      <p class="hero-contact">
+        <a href="mailto:ShaylaDGibson@gmail.com">ShaylaDGibson@gmail.com</a><br>
+        Nashville, TN (BNA) &nbsp;·&nbsp; Valid U.S. Passport &nbsp;·&nbsp; Available for Immediate Travel
+      </p>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     MAIN CONTENT
+═══════════════════════════════════════════ -->
+<div class="page">
+
+  <!-- ABOUT -->
+  <section>
+    <p class="section-label">About</p>
+    <!-- EDIT YOUR SUMMARY HERE -->
+    <p class="summary">
+      I have spent a decade working in direct contact with people and delivering experiences, not just services. From Norwegian Cruise Line to luxury resorts in Mexico and Jamaica, every environment I have entered I have shown up prepared, elevated the experience around me, and built genuine relationships with the people I served. Now, as a contracted Air Hostess with Jet Linx Aviation and AirCare FACTS certified Corporate Flight Attendant, I am bringing that same standard to private aviation.
+    </p>
+  </section>
+
+  <!-- CERTIFICATIONS -->
+  <section>
+    <p class="section-label">Current Position</p>
+    <div style="background:rgba(196,168,108,0.07);border:1px solid rgba(196,168,108,0.2);border-radius:4px;padding:1rem 1.25rem;margin-bottom:2.8rem;">
+      <span style="display:inline-block;font-size:0.65rem;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;background:rgba(196,168,108,0.15);border:1px solid rgba(196,168,108,0.35);color:#C4A86C;padding:3px 8px;border-radius:2px;margin-bottom:0.6rem;">Active Contract</span>
+      <p style="font-size:0.9rem;font-weight:500;color:#F0EDE6;margin:0 0 3px;">Contract Air Hostess</p>
+      <p style="font-size:0.8rem;color:#C4A86C;font-style:italic;margin:0;">Jet Linx Aviation &nbsp;·&nbsp; Nashville, TN &nbsp;·&nbsp; July 2026 – Present</p>
+    </div>
+
+    <p class="section-label">Aviation Certifications</p>
+    <div class="certs-grid">
+
+      <!-- EDIT: Add, remove, or update cert names and dates below -->
+      <div class="cert-item">
+        <span class="cert-name">AirCare FACTS Initial</span>
+        <span class="cert-date">February 2025</span>
+      </div>
+      <div class="cert-item">
+        <span class="cert-name">Flight Safety Intl. Recurrent</span>
+        <span class="cert-date">April 2026</span>
+      </div>
+      <div class="cert-item">
+        <span class="cert-name">G550 Evacuation Specialist</span>
+        <span class="cert-date">April 2026 — Flight Safety Intl.</span>
+      </div>
+      <div class="cert-item">
+        <span class="cert-name">Business Aviation Hospitality</span>
+        <span class="cert-date">Current</span>
+      </div>
+      <div class="cert-item">
+        <span class="cert-name">ServSafe Food & Alcohol</span>
+        <span class="cert-date">Current</span>
+      </div>
+      <div class="cert-item">
+        <span class="cert-name">First Aid / AED / CPR</span>
+        <span class="cert-date">Current</span>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CORE COMPETENCIES -->
+  <section>
+    <p class="section-label">Core Competencies</p>
+    <div class="skills-wrap">
+
+      <!-- EDIT: Add or remove skill tags below -->
+      <span class="skill-tag">Bespoke Owner Service</span>
+      <span class="skill-tag">Premium F&B Presentation</span>
+      <span class="skill-tag">Catering Sourcing & Management</span>
+      <span class="skill-tag">Cabin Safety & SOP Compliance</span>
+      <span class="skill-tag">Preflight Inspection Protocols</span>
+      <span class="skill-tag">Inventory & Passdown Reporting</span>
+      <span class="skill-tag">Cocktail Crafting & Wine Pairing</span>
+      <span class="skill-tag">International Yoga Instruction</span>
+      <span class="skill-tag">Staff Training & Leadership</span>
+      <span class="skill-tag">Event Design & Execution</span>
+      <span class="skill-tag">Crew & Captain Communication</span>
+      <span class="skill-tag">Discretion & Professionalism</span>
+
+    </div>
+  </section>
+
+  <!-- AVAILABILITY -->
+  <section>
+    <p class="section-label">Availability</p>
+    <div class="avail-grid">
+
+      <!-- EDIT: Update availability items as needed -->
+      <div class="avail-item">
+        <div class="avail-icon">✈</div>
+        <div class="avail-text">Immediate<br>Travel Available</div>
+      </div>
+      <div class="avail-item">
+        <div class="avail-icon">🌍</div>
+        <div class="avail-text">International<br>Travel Ready</div>
+      </div>
+      <div class="avail-item">
+        <div class="avail-icon">📍</div>
+        <div class="avail-text">Based in<br>Nashville, TN (BNA)</div>
+      </div>
+      <div class="avail-item">
+        <div class="avail-icon">🛂</div>
+        <div class="avail-text">TSA Screening<br>Ready</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- RESUME DOWNLOAD BUTTON -->
+  <!-- EDIT: Replace href="#" with the URL of your hosted resume once uploaded -->
+  <div class="resume-wrap">
+    <a href="https://drive.google.com/uc?export=download&id=1pNKjHQg8Xnlt2BG0gXxotD2ykGYpdhcC" class="resume-btn" target="_blank">Download Resume</a>
+  </div>
+
+  <!-- FOOTER -->
+  <!-- EDIT: Update year or text as needed -->
+  <footer>
+    <p>© 2026 Shayla Gibson &nbsp;·&nbsp; Corporate Flight Attendant &nbsp;·&nbsp; Nashville, TN</p>
+  </footer>
+
+</div>
+</body>
+</html>
